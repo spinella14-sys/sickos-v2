@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { TEAMS, LOGOS } from '../data/league'
 import { useAuth } from '../context/AuthContext'
+import PlayoffBracket from '../components/PlayoffBracket'
 import './ScoreboardPage.css'
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001/api'
@@ -194,11 +195,16 @@ export default function ScoreboardPage() {
       .then(r => r.ok ? r.json() : [])
       .then(data => {
         if (!Array.isArray(data) || !data.length) return
-        const live  = data.find(m => m.status === 'in_progress' || m.status === 'live')
+        const live = data.find(m => m.status === 'in_progress' || m.status === 'live')
+        if (live) return setWeek(live.week)
+        // Earliest week with games still to play. Playoff rows are seeded as
+        // 'upcoming', a status no regular-season row ever had, so looking only
+        // for live-or-final left this parked on week 14 all through the
+        // postseason.
+        const pending = data.filter(m => m.status !== 'final').map(m => m.week)
+        if (pending.length) return setWeek(Math.min(...pending))
         const final = data.find(m => m.status === 'final')
-        if (live) setWeek(live.week)
-        else if (final) setWeek(final.week)
-        else setWeek(1)
+        setWeek(final ? final.week : 1)
       })
       .catch(() => setWeek(1))
   }, [])
@@ -323,16 +329,20 @@ export default function ScoreboardPage() {
       </div>
 
       <div className="sb-content">
+        {week > 14 && <PlayoffBracket season={season} />}
         {loading ? (
           <div className="sb-loading">
             <div className="sb-spinner" />
             <span>Loading matchups…</span>
           </div>
         ) : matchups.length === 0 ? (
-          <div className="sb-empty">
-            <span>No matchups for {season} {weekTitle(week)}</span>
-            {week > 14 && <p>Playoff bracket seeds after Week 14 finalizes.</p>}
-          </div>
+          // The bracket above already shows where the postseason stands, so
+          // an empty-state card under it on a playoff tab reads as an error.
+          week > 14 ? null : (
+            <div className="sb-empty">
+              <span>No matchups for {season} {weekTitle(week)}</span>
+            </div>
+          )
         ) : (
           <>
             {myMatchup && <HeroMatchup matchup={myMatchup} records={records} />}
