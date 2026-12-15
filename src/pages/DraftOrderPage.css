@@ -1,0 +1,63 @@
+.do-wrap { max-width: 880px; margin: 0 auto; padding: 28px 16px 64px; }
+
+.do-title { font-size: 30px; letter-spacing: -.01em; margin: 0 0 6px; }
+.do-sub   { margin: 0 0 18px; opacity: .65; font-size: 14px; max-width: 60ch; }
+
+.do-banner {
+  border: 1px solid rgba(0,0,0,.12);
+  border-left: 3px solid #e08a1e;
+  border-radius: 6px;
+  background: rgba(224,138,30,.07);
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 26px;
+}
+
+.do-round   { margin-bottom: 32px; }
+.do-round-h {
+  font: 700 11px/1 system-ui, sans-serif;
+  letter-spacing: .14em; text-transform: uppercase;
+  opacity: .55; margin: 0 0 10px;
+}
+
+.do-table { width: 100%; border-collapse: collapse; }
+.do-table th {
+  text-align: left;
+  font: 700 10px/1 system-ui, sans-serif;
+  letter-spacing: .1em; text-transform: uppercase;
+  opacity: .45; padding: 0 10px 8px;
+}
+.do-table td {
+  padding: 7px 10px;
+  border-top: 1px solid rgba(0,0,0,.08);
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.do-num { width: 62px; font-variant-numeric: tabular-nums; font-weight: 700; }
+.do-overall {
+  font-style: normal; font-weight: 400; font-size: 11px;
+  opacity: .4; margin-left: 6px;
+}
+
+.do-team  { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.do-team--muted { opacity: .45; text-decoration: line-through; text-decoration-thickness: 1px; }
+.do-logo  { width: 22px; height: 22px; object-fit: contain; flex: 0 0 22px; }
+.do-logo--ph { background: rgba(0,0,0,.08); border-radius: 50%; }
+.do-tname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.do-own   { opacity: .3; }
+
+.do-row--pending td { opacity: .72; }
+
+.do-tag {
+  display: inline-block; margin-left: 8px;
+  font: 700 9px/1 system-ui, sans-serif;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 3px 6px; border-radius: 3px;
+  background: rgba(0,0,0,.07);
+}
+.do-tag--pending { background: rgba(224,138,30,.18); }
+.do-tag--warn    { background: rgba(178,59,46,.18); }
+
+.do-note { padding: 40px 0; opacity: .6; }
+.do-note--err { color: #b23b2e; opacity: 1; }

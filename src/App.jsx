@@ -47,6 +47,7 @@ import MatchupPage       from './pages/MatchupPage'
 import AdminHealthPage  from './pages/AdminHealthPage'
 import MasterSchedulePage from './pages/MasterSchedulePage'
 import DraftCentralPage from './pages/DraftCentralPage'
+import DraftOrderPage   from './pages/DraftOrderPage'
 import DraftBoardPage   from './pages/DraftBoardPage'
 import MultiYearCapPage from './pages/MultiYearCapPage'
 import NFLScoresPage from './pages/NFLScoresPage'
@@ -106,6 +107,7 @@ function AuthenticatedApp() {
             <Route path="/salary-cap/multi-year" element={<MultiYearCapPage />} />
             <Route path="/draft"       element={<DraftCentralPage />} />
             <Route path="/draft/board" element={<DraftBoardPage />} />
+            <Route path="/draft/order" element={<DraftOrderPage />} />
             <Route path="/draft/rookie"  element={<DraftWrapper component={RookieDraft} />} />
             <Route path="/draft/rfa"     element={<DraftWrapper component={RFADraft} />} />
             <Route path="/draft/ufa"     element={<DraftWrapper component={UFADraft} />} />

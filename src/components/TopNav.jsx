@@ -219,6 +219,9 @@ export default function TopNav() {
           <li className="tnl-dropdown-wrap">
             <NavLink to="/draft" className={({ isActive }) => isActive ? 'tnl active' : 'tnl'}>Draft Central ▾</NavLink>
             <div className="tnl-draft-dropdown">
+              <button className="tnl-draft-item" onClick={() => navigate('/draft/order')}>
+                Draft Order
+              </button>
               <button className="tnl-draft-item" onClick={() => navigate(isAdmin ? '/admin/rfa' : '/draft/rfa')}>
                 RFA Draft
               </button>
