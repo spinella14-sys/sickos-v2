@@ -56,8 +56,27 @@ export function AuthProvider({ children }) {
   const isAdmin = manager?.is_admin === true
   const teamAbbrev = manager?.team_abbrev || null
 
+  // Winter Mode: this team's season is over, so its roster is locked until
+  // July 15. The server refuses the writes regardless -- this exists so the
+  // UI can say so up front instead of letting a manager find out from a 403.
+  const [winterMode, setWinterMode] = useState({ frozen: false, season: null })
+  useEffect(() => {
+    if (!teamAbbrev) { setWinterMode({ frozen: false, season: null }); return }
+    const API = import.meta.env.VITE_API_URL || 'http://localhost:3001/api'
+    fetch(`${API}/teams/${teamAbbrev}`)
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        const yr = d?.winter_mode_season || null
+        // Thaw is midnight Eastern on July 15 of the following year -- the
+        // same rule the server applies, so the two cannot disagree.
+        const frozen = !!yr && Date.now() < Date.UTC(yr + 1, 6, 15, 4)
+        setWinterMode({ frozen, season: yr })
+      })
+      .catch(() => {})
+  }, [teamAbbrev])
+
   return (
-    <AuthContext.Provider value={{ user, manager, loading, isAdmin, teamAbbrev, signIn, signOut }}>
+    <AuthContext.Provider value={{ user, manager, loading, isAdmin, teamAbbrev, winterMode, signIn, signOut }}>
       {children}
     </AuthContext.Provider>
   )

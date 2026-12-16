@@ -48,6 +48,7 @@ import AdminHealthPage  from './pages/AdminHealthPage'
 import MasterSchedulePage from './pages/MasterSchedulePage'
 import DraftCentralPage from './pages/DraftCentralPage'
 import DraftOrderPage   from './pages/DraftOrderPage'
+import WinterModeBanner from './components/WinterModeBanner'
 import DraftBoardPage   from './pages/DraftBoardPage'
 import MultiYearCapPage from './pages/MultiYearCapPage'
 import NFLScoresPage from './pages/NFLScoresPage'
@@ -85,6 +86,7 @@ function AuthenticatedApp() {
       <AppDataProvider onProgress={handleProgress}>
         <div style={{ minHeight:'100vh', background:'var(--bg0)', opacity: loadingDone ? 1 : 0, transition:'opacity 0.3s ease' }}>
           <TopNav />
+          <WinterModeBanner />
           <AdminTradeAlertPopup />
           <TradeUpdatePopup />
           <FAResultsPopup />

@@ -1,0 +1,30 @@
+.wm-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 18px;
+  background: #1d2a38;
+  color: #dce6f0;
+  font-size: 13px;
+  line-height: 1.4;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.wm-tag {
+  flex: 0 0 auto;
+  font: 700 10px/1 system-ui, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: #4a7fb5;
+  color: #fff;
+}
+
+.wm-text  { flex: 1 1 auto; min-width: 0; }
+.wm-admin { font-style: normal; opacity: .65; }
+
+@media (max-width: 560px) {
+  .wm-banner { padding: 8px 14px; font-size: 12px; }
+}
