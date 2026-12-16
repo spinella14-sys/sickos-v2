@@ -724,7 +724,12 @@ export default function TeamPage() {
   const [dragOverKey,     setDragOverKey]     = useState(null)  // drop-zone key currently hovered
   const [moveMsg,         setMoveMsg]         = useState('')    // instant-move feedback toast
 
-  const canEdit   = isAdmin || manager?.team_abbrev === abbrev?.toUpperCase()
+  // Winter Mode kills every roster control at once -- the MOVE column, the
+  // drop button, the tap-to-move targets and Save Lineup all hang off canEdit.
+  // Admins stay editable: they are the one actor the server lets past the
+  // guard, and the commissioner still has to be able to fix a roster.
+  const { winterMode } = useAuth()
+  const canEdit   = isAdmin || (manager?.team_abbrev === abbrev?.toUpperCase() && !winterMode?.frozen)
   const EXTRA_COL = canEdit ? 1 : 0  // the MOVE column
 
   // ── Fetch record from standings ────────────────────────────────────────

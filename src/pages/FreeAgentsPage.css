@@ -214,3 +214,12 @@
   font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
 }
 .fa-pending-withdraw:disabled { opacity: 0.5; cursor: default; }
+
+/* Winter Mode: the bid entry point is a Link, so it cannot be disabled --
+   render it inert and dimmed instead of removing it, so the column still
+   reads the same and the reason is in the tooltip. */
+.fa-bid-row-btn--off {
+  opacity: .35;
+  cursor: not-allowed;
+  pointer-events: auto;
+}

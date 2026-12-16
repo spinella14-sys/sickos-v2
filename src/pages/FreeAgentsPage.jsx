@@ -64,7 +64,7 @@ export default function FreeAgentsPage() {
       .catch(() => {})
   }, [])
 
-  const { manager } = useAuth()
+  const { manager, winterMode } = useAuth()
   const [myBids, setMyBids] = useState([])
   const [bidsBusy, setBidsBusy] = useState(false)
   const myTeam = manager?.team_abbrev
@@ -469,6 +469,11 @@ export default function FreeAgentsPage() {
                           )}
                           {isRostered ? (
                             <span className="fa-rostered-badge">Rostered</span>
+                          ) : winterMode?.frozen ? (
+                            <span className="fa-bid-row-btn fa-bid-row-btn--off"
+                                  title="Winter Mode — your season is over, rosters are locked until July 15">
+                              Bid
+                            </span>
                           ) : (
                             <Link
                               to={`/fa-bid?player=${p.sleeper_id}&name=${encodeURIComponent(p.full_name || '')}`}

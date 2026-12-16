@@ -23,7 +23,7 @@ export default function FABidPage() {
   const seasonMode = useSeasonMode()
   const [searchParams] = useSearchParams()
   const navigate       = useNavigate()
-  const { manager }    = useAuth()
+  const { manager, winterMode } = useAuth()
 
   const preId   = searchParams.get('player') || ''
   const preName = searchParams.get('name')   || ''
@@ -518,7 +518,7 @@ export default function FABidPage() {
           <button
             className="fab-submit"
             onClick={handleSubmitClick}
-            disabled={submitting || !preId || !salary || errors.length > 0 || (seasonMode && seasonMode !== 'regular_season')}
+            disabled={submitting || !preId || !salary || errors.length > 0 || (seasonMode && seasonMode !== 'regular_season') || winterMode?.frozen}
           >
             {submitting ? 'Submitting…' : 'Submit Sealed Bid'}
           </button>
